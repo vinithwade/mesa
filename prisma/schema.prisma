@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id          String        @id @default(cuid())
+  platform    String
+  label       String
+  status      String        @default("connected") // connected | error
+  credentials String        @default("{}") // AES-256-GCM encrypted JSON
+  lastError   String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  conversations Conversation[]
+
+  @@unique([platform, label])
+}
+
+model Conversation {
+  id            String       @id @default(cuid())
+  accountId     String
+  account       Account      @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  externalId    String
+  title         String
+  avatarUrl     String?
+  unread        Int          @default(0)
+  lastMessageAt DateTime     @default(now())
+  messages      Message[]
+  suggestions   Suggestion[]
+
+  @@unique([accountId, externalId])
+  @@index([lastMessageAt])
+}
+
+model Suggestion {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  text           String
+  language       String?
+  tone           String?
+  status         String       @default("pending") // pending | used | edited | dismissed
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+}
+
+model OauthState {
+  state     String   @id
+  flow      String   @default("instagram")
+  verifier  String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model StyleProfile {
+  id        String   @id @default(cuid())
+  scopeKey  String   @unique // account:<id> or conversation:<id>
+  language  String?
+  tone      String?
+  examples  String   @default("[]") // JSON array of the user's own replies
+  accepted  Int      @default(0)
+  edited    Int      @default(0)
+  rejected  Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  externalId     String?
+  direction      String       // in | out
+  text           String
+  status         String       @default("sent") // sent | delivered | failed
+  createdAt      DateTime     @default(now())
+
+  @@unique([conversationId, externalId])
+  @@index([createdAt])
+}

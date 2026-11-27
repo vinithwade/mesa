@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --app: #ffffff;
+  --surface: #f7f8fa;
+  --surface-2: #ffffff;
+  --field: #ffffff;
+  --incoming: #f1f3f7;
+
+  /* Layers and lines */
+  --hover: rgba(20, 24, 34, 0.045);
+  --hover-subtle: rgba(20, 24, 34, 0.025);
+  --active: rgba(20, 24, 34, 0.075);
+  --line: rgba(20, 24, 34, 0.08);
+  --line-soft: rgba(20, 24, 34, 0.055);
+  --line-strong: rgba(20, 24, 34, 0.14);
+
+  /* Text */
+  --ink: #16191f;
+  --ink-2: #4b5363;
+  --ink-3: #818a9c;
+
+  /* Logo orange — used only for emphasis */
+  --accent: #f4510b;
+  --accent-hover: #df4606;
+  --accent-text: #d24400;
+  --accent-ink: #ffffff;
+
+  --success: #0f9d58;
+  --success-bg: rgba(15, 157, 88, 0.1);
+  --danger: #d92d20;
+  --danger-bg: rgba(217, 45, 32, 0.1);
+
+  --overlay: rgba(16, 20, 28, 0.55);
+  --scrollbar: #ccd1db;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --app: #0a0c10;
+    --surface: #0d1016;
+    --surface-2: #0f1219;
+    --field: #141821;
+    --incoming: #171b24;
+
+    --hover: rgba(255, 255, 255, 0.05);
+    --hover-subtle: rgba(255, 255, 255, 0.02);
+    --active: rgba(255, 255, 255, 0.1);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-soft: rgba(255, 255, 255, 0.06);
+    --line-strong: rgba(255, 255, 255, 0.12);
+
+    --ink: #f2f4f8;
+    --ink-2: #c8cdd9;
+    --ink-3: #8b93a7;
+
+    --accent: #fa530b;
+    --accent-hover: #fb7a17;
+    --accent-text: #ff9b5e;
+    --accent-ink: #ffffff;
+
+    --success: #4ade80;
+    --success-bg: rgba(74, 222, 128, 0.1);
+    --danger: #fb7185;
+    --danger-bg: rgba(251, 113, 133, 0.1);
+
+    --overlay: rgba(0, 0, 0, 0.72);
+    --scrollbar: #2b3040;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app: #0a0c10;
+  --surface: #0d1016;
+  --surface-2: #0f1219;
+  --field: #141821;
+  --incoming: #171b24;
+
+  --hover: rgba(255, 255, 255, 0.05);
+  --hover-subtle: rgba(255, 255, 255, 0.02);
+  --active: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.12);
+
+  --ink: #f2f4f8;
+  --ink-2: #c8cdd9;
+  --ink-3: #8b93a7;
+
+  --accent: #fa530b;
+  --accent-hover: #fb7a17;
+  --accent-text: #ff9b5e;
+  --accent-ink: #ffffff;
+
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.1);
+  --danger: #fb7185;
+  --danger-bg: rgba(251, 113, 133, 0.1);
+
+  --overlay: rgba(0, 0, 0, 0.72);
+  --scrollbar: #2b3040;
+}
+
+@theme inline {
+  --color-app: var(--app);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-field: var(--field);
+  --color-incoming: var(--incoming);
+
+  --color-hover: var(--hover);
+  --color-hover-subtle: var(--hover-subtle);
+  --color-active: var(--active);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-overlay: var(--overlay);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--app);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 999px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 180ms ease-out both;
+}
+
+textarea {
+  field-sizing: content;
+}
